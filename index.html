@@ -80,7 +80,7 @@ const icons = {
  ['spotify','Spotify','https://open.spotify.com/playlist/2rxylVdZ5wHfA9AQXDVjAX'],
  ['user','My portfolio','/portfolio/'],
  ['people','Facebook','https://www.facebook.com/navdeepuppal1609'],
- ['mail','Email me','mailto:nvsuppal@gmail.com']
+ ['mail','Email me','https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=nvsuppal@gmail.com']
 ].forEach(([i,label,url]) => $('links').insertAdjacentHTML('beforeend',
   `<a href="${url}"${url.startsWith('http')?' target="_blank" rel="noopener"':''}><svg viewBox="0 0 24 24" aria-hidden="true">${icons[i]}</svg><span>${label}</span></a>`));
 $('y').textContent = new Date().getFullYear();
