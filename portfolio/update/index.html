@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Update site</title>
+<meta name="robots" content="noindex">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; connect-src 'self' https://api.github.com; img-src 'self' https://github.com https://avatars.githubusercontent.com; script-src 'self'; style-src 'self' 'unsafe-inline'">
+<meta name="description" content="Owner-only site editor">
+<link rel="icon" href="/favicon.ico">
+<link rel="stylesheet" href="/assets/style.css">
+</head>
+<body>
+<main class="wrap">
+<nav><a href="/">Home</a><a href="/portfolio/">Portfolio</a></nav>
+<h1 style="margin-top:40px">Update site</h1>
+<p class="mut">Upload your resume, check what was read, then publish.</p>
+
+<h2>1. Upload resume</h2>
+<label class="drop" id="drop"><input type="file" id="file" accept="application/pdf"><strong>Drop your resume here</strong><br><span class="mut">or click to choose a PDF</span></label>
+<div id="status" role="status"></div>
+
+<h2>2. Check the details</h2>
+<div id="form"></div>
+
+<h2>3. Publish</h2>
+<div class="card">
+  <label class="check"><input type="checkbox" id="showPhone"><span>Show my phone number on the site</span></label>
+  <label class="check"><input type="checkbox" id="sharePdf"><span>Offer the uploaded PDF as a download. The whole file becomes public, including any phone or address in it.</span></label>
+  <label class="f">GitHub token<input type="password" id="token" autocomplete="off"></label>
+  <label class="check"><input type="checkbox" id="remember"><span>Remember the token on this device</span></label>
+  <details style="font-size:14px;margin:8px 0 14px"><summary>How to get a token (one time)</summary>
+    <p class="mut">On GitHub: Settings, Developer settings, Fine-grained tokens, Generate new token. Under Repository access choose only <b>navdeepuppal.github.io</b>. Under Permissions set <b>Contents</b> to Read and write.</p></details>
+  <button class="primary" id="publish">Publish</button>
+  <div id="result" role="status" style="margin-top:12px"></div>
+</div>
+</main>
+<script type="module" src="/assets/update.js"></script>
+</body></html>

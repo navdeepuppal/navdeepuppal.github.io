@@ -1,0 +1,25 @@
+{
+  "github": "navdeepuppal",
+  "name": "Navdeep Singh Uppal",
+  "headline": "Consultant at Deloitte USI",
+  "location": "Gurgaon, India",
+  "summary": "Consultant at Deloitte USI since January 2022, working in SAP with a focus on data intelligence and data migration.",
+  "email": "navdeepuppal1609@gmail.com",
+  "phone": "",
+  "resume": "",
+  "links": [
+    {"label": "GitHub", "url": "https://github.com/navdeepuppal"},
+    {"label": "LinkedIn", "url": "https://www.linkedin.com/in/navdeepsuppal"},
+    {"label": "Instagram", "url": "https://www.instagram.com/navdeepuppal_/"}
+  ],
+  "experience": [
+    {"title": "Consultant", "org": "Deloitte USI", "period": "Jan 2022 - Present", "points": ["Joined as Analyst and promoted to Consultant", "SAP ABAP (CDS), data intelligence and data migration"]}
+  ],
+  "education": [
+    {"title": "B.Tech in Computer Engineering", "org": "Thapar Institute of Engineering & Technology", "period": "", "points": []},
+    {"title": "Diploma in Computer Engineering", "org": "Chandigarh University", "period": "", "points": []}
+  ],
+  "skills": ["SAP ABAP", "CDS Views", "Data Migration", "Data Intelligence", "DevOps", "Agile"],
+  "projects": [],
+  "certifications": ["Google Project Management Professional Certificate", "SAP Business Data Cloud", "Continuous Delivery & DevOps (University of Virginia)", "DevOps and Artificial Intelligence courses (Thapar University)", "Foundations of Agile (Xebia)"]
+}
