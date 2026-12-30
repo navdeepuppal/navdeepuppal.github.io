@@ -1,61 +1,434 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Portfolio | Navdeep Singh Uppal</title>
-<meta name="description" content="Portfolio of Navdeep Singh Uppal">
-<link rel="icon" href="/favicon.ico">
-<link rel="stylesheet" href="/assets/style.css">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Navdeep Singh Uppal | SAP S/4HANA and DevOps</title>
+<meta name="description" content="Portfolio of Navdeep Singh Uppal, SAP S/4HANA consultant in Gurgaon: data pipelines, incident recovery and automation.">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/bricolage-grotesque@5/index.css">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/@fontsource-variable/source-sans-3@5/index.css">
+<style>
+:root{--bg:#eef2f5;--surface:#fff;--ink:#0f2139;--muted:#4d5e76;--line:#cdd6e1;--teal:#00756a;--on-teal:#fff;--amber:#97500a;
+--head:"Bricolage Grotesque Variable",system-ui,sans-serif;--body:"Source Sans 3 Variable",system-ui,sans-serif;color-scheme:light}
+:root[data-theme=dark]{--bg:#0d1a2c;--surface:#14253d;--ink:#e8eef6;--muted:#a3b3c9;--line:#2b405e;--teal:#4fc9b8;--on-teal:#06231f;--amber:#f0ac5c;color-scheme:dark}
+*{box-sizing:border-box}[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:5rem}
+body{margin:0;background:var(--bg);color:var(--ink);font:1.125rem/1.6 var(--body)}
+.wrap{max-width:68rem;margin:auto;padding:0 1.5rem}
+a{color:var(--teal);text-underline-offset:.2em}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+h1,h2,h3{font-family:var(--head);line-height:1.1;margin:0;letter-spacing:-.015em}
+h1{font-size:clamp(2.6rem,8vw,5.5rem);font-weight:750;font-stretch:85%}
+h2{font-size:2rem;font-weight:700}h3{font-size:1.3rem;font-weight:650}
+header{position:sticky;top:0;z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;gap:1rem;min-height:4rem}
+nav{display:flex;gap:1.4rem;overflow-x:auto;white-space:nowrap;padding:.5rem 4px}
+nav a{color:var(--muted);text-decoration:none}nav a:hover,nav a[aria-current]{color:var(--ink);text-decoration:underline}
+button,.btn{font:600 1rem var(--body);border:1.5px solid var(--ink);background:transparent;color:var(--ink);padding:.55rem 1.1rem;border-radius:.4rem;cursor:pointer;text-decoration:none;display:inline-block}
+.primary{background:var(--teal);border-color:var(--teal);color:var(--on-teal)}
+.hero{padding-top:3.5rem}.photo{display:block;width:10.5rem;height:10.5rem;border-radius:50%;object-fit:cover;border:4px solid var(--surface);outline:2px solid var(--teal);margin-bottom:1.5rem}
+.headline{font-size:clamp(1.3rem,2.6vw,1.7rem);line-height:1.4;max-width:36ch;margin:1.2rem 0}
+.muted,.summary{color:var(--muted)}.summary{max-width:65ch}
+.actions{display:flex;flex-wrap:wrap;gap:.75rem;margin:1.8rem 0}
+section{padding-top:5.5rem}
+.split{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;align-items:start}
+.filters{display:flex;flex-wrap:wrap;gap:.5rem;margin-bottom:1rem}
+.filters button{border-color:var(--line);border-radius:2rem;padding:.3rem .9rem}
+.filters button[aria-pressed=true]{background:var(--ink);border-color:var(--ink);color:var(--bg)}
+ul.plain{list-style:none;margin:0;padding:0}
+.work li{padding:.9rem 0;border-bottom:1px solid var(--line);max-width:70ch}
+.row{display:grid;grid-template-columns:15rem 1fr;gap:2.5rem;padding:1.3rem 0;border-top:1px solid var(--line)}
+.row p{margin:0;max-width:68ch}.row p+p{margin-top:.5rem}
+#skillq{font:inherit;width:100%;max-width:22rem;padding:.55rem .8rem;border:1.5px solid var(--line);border-radius:.4rem;background:var(--surface);color:var(--ink);margin:1rem 0}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chips span{background:var(--surface);border:1px solid var(--line);border-radius:.3rem;padding:.1rem .65rem}
+.chips span.hit{background:var(--teal);color:var(--on-teal)}.chips span.dim{opacity:.35}
+.links{display:flex;gap:1.2rem;flex-wrap:wrap}
+footer{margin-top:6rem;border-top:1px solid var(--line);padding:4rem 0 3rem}
+dialog{width:min(52rem,94vw);max-height:90vh;border:1px solid var(--line);border-radius:1rem;background:var(--surface);color:var(--ink);padding:1.5rem}
+dialog::backdrop{background:#0008}
+.drop{display:block;border:2px dashed var(--line);border-radius:.6rem;padding:2rem;text-align:center;margin:1rem 0}
+.drop.over{border-color:var(--teal)}
+fieldset{border:0;border-top:1px solid var(--line);padding:1rem 0;margin:0}legend{font:700 1.2rem var(--head);padding-right:.6rem}
+.entry{border-left:3px solid var(--line);padding-left:1rem;margin:1rem 0}
+label.f{display:block;font-size:1rem;color:var(--muted);margin:.5rem 0}
+.f input,.f textarea{display:block;width:100%;font:1rem/1.5 var(--body);padding:.45rem .6rem;border:1px solid var(--line);border-radius:.3rem;background:var(--bg);color:var(--ink)}
+.warn{color:var(--amber);font-weight:600}
+@media(max-width:760px){
+ .split,.row{grid-template-columns:1fr;gap:.6rem}
+ .hero{padding-top:2.5rem}header .wrap{flex-wrap:wrap;gap:0;padding-bottom:.3rem}header nav{order:3;width:100%;gap:0;justify-content:space-between;font-size:1rem}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;scroll-behavior:auto!important}}
+@media print{header,.actions,.filters,#skillq,footer button{display:none}}
+</style>
 </head>
 <body>
-<main class="wrap folio"><div id="app"></div></main>
-<nav class="dock" id="nav" aria-label="Sections"></nav>
-<script type="module">
-import { el, link, photo, load } from '/assets/common.js';
-load().then(d => {
-  document.title = 'Portfolio | ' + d.name;
-  const sections = [];
-  const add = (id, title, body) => { if (body.length) sections.push(el('section', { id }, el('h2', { textContent: title }), body)); };
-  const points = x => x.points?.length && el('ul', {}, x.points.map(p => el('li', { textContent: p })));
-  const head = x => el('div', { className: 'head' }, el('div', {}, el('h3', { textContent: x.title }), x.org && el('div', { className: 'mut', textContent: x.org })),
-    el('span', { className: 'mut', textContent: x.period || '' }));
-  const row = (x, i) => x.points?.length
-    ? el('details', { className: 'exp', open: i === 0 }, el('summary', {}, head(x)), points(x))
-    : el('div', { className: 'exp' }, head(x));
-  const card = x => el('article', { className: 'card' }, el('h3', { textContent: x.title }),
-    el('div', { className: 'mut', textContent: [x.org, x.period].filter(Boolean).join(' · ') }), points(x));
-  add('experience', 'Work Experience', d.experience.map(row));
-  add('education', 'Education', d.education.map(row));
-  add('projects', 'Projects', d.projects.length ? [el('div', { className: 'grid' }, d.projects.map(card))] : []);
-  add('skills', 'Skills', d.skills.length ? [el('div', { className: 'row', style: 'margin:0' }, d.skills.map(s => el('span', { className: 'chip', textContent: s })))] : []);
-  add('certifications', 'Certifications', d.certifications.map(c => el('div', { className: 'card', textContent: c })));
-  const contact = [d.email && link(d.email, 'mailto:' + d.email, 'btn'), d.phone && link(d.phone, 'tel:' + d.phone.replace(/\s/g, ''), 'btn'), ...d.links.map(l => link(l.label, l.url, 'btn'))].filter(Boolean);
-  add('contact', 'Get in Touch', [el('div', { className: 'row', style: 'margin:0' }, contact)]);
+<header><div class="wrap">
+ <a href="#top" style="font:700 1.2rem var(--head);color:var(--ink);text-decoration:none" id="brand"></a>
+ <nav aria-label="Sections"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#projects">Projects</a><a href="#credentials">Credentials</a><a href="#contact">Contact</a></nav>
+ <button id="theme" type="button">Dark mode</button>
+</div></header>
+<main class="wrap" id="top">
+ <div class="hero">
+  <img id="photo" class="photo" src="https://github.com/navdeepuppal.png?size=400" width="168" height="168" alt="" onerror="this.hidden=true">
+  <h1 id="name"></h1><p class="headline" id="headline"></p><p class="summary" id="summary"></p>
+  <div class="actions"><a class="btn primary" id="mail">Email me</a><a class="btn" id="li" target="_blank" rel="noopener">LinkedIn</a><a class="btn" id="gh" target="_blank" rel="noopener">GitHub</a></div>
+ </div>
+ <section id="experience"><h2>Experience</h2><div id="jobs"></div></section>
+ <section id="skills"><h2>Skills</h2><input id="skillq" type="search" placeholder="Find a skill, for example Docker" aria-label="Find a skill"><p id="nohit" class="muted" hidden>No skill matches that. Try a shorter word.</p><div id="skilllist"></div></section>
+ <section id="projects"><h2 style="margin-bottom:1rem">Projects</h2><div id="projlist"></div></section>
+ <section id="credentials"><h2 style="margin-bottom:1rem">Credentials</h2>
+  <div class="row"><h3>Education</h3><div id="edu"></div></div>
+  <div class="row"><h3>Certifications</h3><ul class="plain" id="certs"></ul></div>
+  <div class="row"><h3>Achievements</h3><ul class="plain" id="awards"></ul></div>
+ </section>
+</main>
+<footer id="contact"><div class="wrap">
+ <h2>Get in touch</h2><p class="muted" id="where"></p>
+ <div class="actions"><a class="btn primary" id="mail2"></a><button id="copy" type="button">Copy email</button><button id="edit" type="button" hidden>Update from resume</button></div>
+</div></footer>
+<dialog id="dlg" aria-labelledby="dlgt">
+ <div style="display:flex;justify-content:space-between;gap:1rem"><h2 id="dlgt">Update from resume</h2><button type="button" id="close">Close</button></div>
+ <label class="drop" id="drop">Drop a PDF here, or choose one. The file stays in your browser.<br><input type="file" id="file" accept="application/pdf"></label>
+ <p id="status" role="status"></p>
+ <form id="form"></form>
+ <div class="actions" id="apply" hidden><button type="button" class="primary" id="preview">Preview on page</button><button type="button" id="save">Download profile.json</button></div>
+</dialog>
+<script>const DEFAULT_PROFILE={"name": "Navdeep Singh Uppal", "headline": "SAP S/4HANA consultant who keeps production running and data moving. Now heading into DevOps and AIOps.", "summary": "Nearly 5 years at Deloitte USI delivering enterprise technology for global clients: data pipelines, incident recovery, releases across parallel workstreams, and hands-on Python and AI-agent (MCP) automation.", "email": "nvsuppal@gmail.com", "location": "Gurgaon, India", "linkedin": "https://www.linkedin.com/in/navdeepsuppal", "github": "https://github.com/navdeepuppal", "experience": [{"company": "Deloitte USI", "title": "SAP Consultant, promoted from Analyst", "dates": "Jan 2022 – Present", "location": "Gurgaon, India", "type": "Full Time", "bullets": ["Led recovery of a critical SAP S/4HANA production outage, restoring business operations within hours.", "Resolved 30+ P0/P1 production incidents through root-cause analysis and permanent fixes, reducing manual effort by about 40%.", "Designed and managed end-to-end data flows across SAP S/4HANA BRIM, SAP Data Intelligence, SLT, ABAP and CDS, from development through production support.", "Re-architected critical data pipelines, reducing compute usage by 18% with zero post-deployment defects.", "Improved reporting performance by 58% for 20+ users, reducing query runtime from 36 to 15 seconds across 150+ CDS views.", "Led system cutovers and SAP upgrades, coordinating 5+ technical teams onshore and offshore.", "Managed 5–7 parallel workstreams and 45+ deliverables with 100% on-time delivery.", "Recognised with 2 SPOT Awards."]}], "skills": [{"group": "Enterprise technology", "items": ["SAP S/4HANA", "SAP BRIM", "SAP Data Intelligence", "SLT", "ABAP", "CDS", "HANA DB", "REST APIs", "SQL", "Git"]}, {"group": "Cloud and DevOps", "items": ["Microsoft Azure", "AWS", "GCP", "Oracle Cloud", "CI/CD pipelines", "Jenkins", "Docker", "Azure DevOps"]}, {"group": "AI and automation", "items": ["AI agents and MCP integrations", "LLM workflow automation", "Generative AI", "Python", "API integration"]}, {"group": "Delivery and operations", "items": ["P0/P1 incident management", "Root-cause analysis", "Release management", "System upgrades", "SLA management"]}, {"group": "Project leadership", "items": ["Agile/Scrum", "Roadmaps", "Sprint planning", "Stakeholder management", "Risk and dependency management"]}], "projects": [{"name": "Automated trading systems", "description": "Python bots on broker APIs, deployed on Oracle Cloud, running rules-based options and ETF strategies with scheduled execution and risk controls.", "links": []}, {"name": "COVID-19 pandemic monitoring system", "description": "Python and OpenCV system that helps law enforcement monitor pandemic regulations, with 92% detection accuracy.", "links": ["https://github.com/navdeepuppal/MSDP"]}, {"name": "SaaS hyperlocal services marketplace", "description": "Platform connecting customers with 20+ on-demand home service providers in real time, improving booking efficiency by 45%.", "links": ["https://github.com/navdeepuppal/services_reactapp_mysql", "https://sqera.com/"]}, {"name": "Smart city traffic signal automation", "description": "AI-driven signal control on Raspberry Pi and OpenCV, improving signal efficiency by 40% at a junction arm.", "links": ["https://drive.google.com/file/d/10lcRWisV3z2d9izTMPxNVrxFqu_JmO0M/view"]}, {"name": "Windows analyst security suite", "description": "GUI toolkit for system recovery, ethical hacking and encryption, used by 500+ students for cybersecurity training.", "links": ["https://docs.google.com/presentation/d/1_MbMMsGXRry8JwDCmB4QAG_BAmfoyZT2/edit?usp=sharing"]}], "education": [{"degree": "Bachelors in Computer Engineering", "school": "Thapar Institute of Engineering and Technology", "years": "2019 – 2022", "score": "CGPA: 7.98", "location": "Patiala"}, {"degree": "Diploma in Computer Science", "school": "Chandigarh University (PSBTE)", "years": "2016 – 2019", "score": "CGPA: 9.12", "location": "Mohali"}], "certifications": ["SAP Business Data Cloud (2025)", "Fundamentals of Predictive Project Management, PMI (2024)", "Google Project Management Professional Certificate (2022)", "DevOps and Artificial Intelligence, Thapar University (2022)", "Continuous Delivery and DevOps (2021)", "HackerRank: Problem Solving, SQL Intermediate (2021)", "Foundations of Agile, XEBIA (2020)"], "achievements": ["Top 0.1% in the Punjab State Board merit list for 6 consecutive semesters", "1st place, PTIS Tech Fest 2017 state-level idea presentation", "Top 20 All India Rank, Thapar University LEET 2019", "Winner among 25 teams, Engineer’s Day hackathon, Chandigarh University", "Pitched a SaaS marketplace idea to 3+ investors at Chandigarh Startup Meet 2024"]};</script>
+<script>/* Resume reader: works from text position on the page, not from flat text. */
+const HEADINGS = [
+  ['summary', /^((professional|career|executive) )?(summary|profile|objective|overview)$|^about( me)?$/],
+  ['experience', /^((work|professional|relevant|career|industry|internship) )?(experience|employment|history)( history| details)?$|^internships?$/],
+  ['education', /^(education(al)?)( background| qualifications?| details)?$|^academics?( background| details| qualifications?)?$|^qualifications?$/],
+  ['skills', /^((technical|core|key|professional|it) )?(skills?( summary| set)?|skillset|competencies|expertise|technologies)( (and|&) (tools|abilities|expertise|competencies))?$|^tools( (and|&) technologies)?$|^areas of expertise$/],
+  ['projects', /^((key|personal|academic|selected|notable|major) )?projects?( undertaken)?$/],
+  ['certifications', /^((trainings?|courses|licen[sc]es)( and | & ))?certifications?( (and|&) (trainings?|courses|licen[sc]es))?$|^(trainings?|courses)$/],
+  ['achievements', /^((key|notable) )?(achievements?|accomplishments?|awards?|honou?rs?)(( and | & )(achievements?|awards?|initiatives|activities|honou?rs?|recognitions?))?$/],
+  ['header', /^contact( (details|info|information|me))?$/],
+  ['other', /^(languages?|interests?|hobbies|references|volunteer(ing)?( experience)?|publications|declaration|personal (details|information)|extra.?curricular( activities)?|activities|strengths)$/]
+];
+const BULLET = /^([•▪◦●○‣∙·*\-–o]|[\uE000-\uF8FF])$/;
+const MONTH = "(?:(?:jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\\.?[ '’,-]*|\\d{1,2}[/.])";
+const YEAR = "(?:(?:19|20)\\d\\d|(?<=['’ ])\\d\\d)";
+const DATES = new RegExp(`\\(?\\b${MONTH}?${YEAR}\\s*(?:-|–|—|to)\\s*(?:present|current|now|till date|${MONTH}?['’]?${YEAR})\\b\\)?`, 'i');
+const OLD_DATES = /\(?\b((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? )?(19|20)\d\d\s*[-–—]\s*(present|current|((jan|feb|mar|apr|may|jun|jul|aug|sep|oct|nov|dec)[a-z]*\.? )?(19|20)\d\d)\b\)?/i;
+const clean = s => s.replace(/[\uE000-\uF8FF]/g, '').replace(/\s+/g, ' ').trim();
 
-  sections.find(x => x.id === 'contact')?.classList.add('connect');
-  const icons = {
-    home: 'M3 11l9-8 9 8M5 10v10h5v-6h4v6h5V10',
-    experience: 'M4 8h16v12H4zM9 8V4h6v4',
-    projects: 'M4 4h7v7H4zM13 4h7v7h-7zM4 13h7v7H4zM13 13h7v7h-7z',
-    education: 'M2 9l10-5 10 5-10 5zM6 11v5c3 3 9 3 12 0v-5',
-    contact: 'M3 5h18v14H3zM3 7l9 6 9-6'
+async function readLines(pdfjs, data) {
+  const doc = await pdfjs.getDocument({ data, isEvalSupported: false }).promise;
+  const lines = [], links = [];
+  for (let p = 1; p <= doc.numPages; p++) {
+    const page = await doc.getPage(p);
+    const items = (await page.getTextContent()).items.filter(i => i.str.trim());
+    items.sort((a, b) => b.transform[5] - a.transform[5] || a.transform[4] - b.transform[4]);
+    const rows = [];
+    for (const i of items) {
+      const y = i.transform[5];
+      let r = rows.find(r => Math.abs(r.y - y) < 3);
+      if (!r) rows.push(r = { y, items: [] });
+      r.items.push(i);
+    }
+    for (const r of rows) {
+      r.items.sort((a, b) => a.transform[4] - b.transform[4]);
+      const segs = []; let end = null;
+      for (const i of r.items) {
+        const x = i.transform[4], last = segs[segs.length - 1];
+        const bulletBefore = last && BULLET.test(last.text) && segs.length === 1;
+        if (!last || x - end > 12 || bulletBefore) segs.push({ x, text: i.str, parts: [{ x, str: i.str }] });
+        else { const add = (x - end > 1.2 ? ' ' : '') + i.str; last.text += add; last.parts.push({ x, str: add }); }
+        end = x + i.width;
+      }
+      let bullet = false;
+      if (segs.length > 1 && BULLET.test(segs[0].text.trim())) { bullet = true; segs.shift(); }
+      else if (/^[•▪◦●○‣∙]\s*/.test(segs[0].text)) { bullet = true; segs[0].text = segs[0].text.replace(/^[•▪◦●○‣∙]\s*/, ''); }
+      segs.forEach(s => s.text = clean(s.text));
+      const cols = segs.filter(s => s.text);
+      if (!cols.length) continue;
+      lines.push({ page: p, y: r.y, x: cols[0].x, size: Math.max(...r.items.map(i => i.height)), bullet, cols,
+        text: cols.map(c => c.text).join(' ') });
+    }
+    for (const a of await page.getAnnotations()) if (a.url) links.push({ page: p, y: (a.rect[1] + a.rect[3]) / 2, url: a.url });
+  }
+  return { lines, links };
+}
+
+// Section headings starting at two far-apart positions mean a two-column page: read one column, then the other.
+function uncolumn(lines) {
+  const heads = lines.flatMap(l => l.cols.filter(c => headingOf({ text: c.text })).map(c => c.x));
+  if (!heads.length) return lines;
+  const lo = Math.min(...heads), right = heads.filter(x => x - lo > 100);
+  if (!right.length) return lines;
+  const cut = Math.min(...right) - 6, left = [], side = [];
+  for (const l of lines) for (const [list, cols, shift] of [[left, l.cols.filter(c => c.x < cut), 0], [side, l.cols.filter(c => c.x >= cut), cut + 6 - lo]]) {
+    if (!cols.length) continue;
+    const moved = cols.map(c => ({ ...c, x: c.x - shift, parts: c.parts.map(p => ({ ...p, x: p.x - shift })) }));
+    list.push({ ...l, page: l.page + (shift ? 100 : 0), pdfPage: l.page, x: moved[0].x, cols: moved, text: moved.map(c => c.text).join(' '), bullet: l.bullet && cols[0] === l.cols[0] });
+  }
+  return [...left, ...side];
+}
+
+function headingOf(line) {
+  const t = line.text.toLowerCase().replace(/[:\s]+$/, '');
+  if (line.bullet || t.length > 45) return null;
+  const hit = HEADINGS.find(h => h[1].test(t));
+  return hit ? hit[0] : null;
+}
+
+function splitList(s) {
+  const out = []; let depth = 0, cur = '';
+  for (const c of s) {
+    if (c === '(') depth++; if (c === ')') depth--;
+    if ((c === ',' || c === ';') && depth <= 0) { out.push(cur); cur = ''; } else cur += c;
+  }
+  out.push(cur);
+  return out.map(x => x.trim()).filter(Boolean);
+}
+const joinWrap = (a, b) => !a ? b : /\w-$/.test(a) ? a + b : a + ' ' + b;
+
+function parseBullets(lines, margin) {
+  const out = [];
+  for (const l of lines) {
+    if (l.bullet || !out.length || (l.x <= margin + 4 && /[.)]$/.test(out[out.length - 1]))) out.push(l.text);
+    else out[out.length - 1] = joinWrap(out[out.length - 1], l.text);
+  }
+  return out;
+}
+
+function parseExperience(lines, margin) {
+  const jobs = []; let head = [], job = null;
+  const flush = () => {
+    if (!head.length) return;
+    job = { company: '', title: '', dates: '', location: '', type: '', bullets: [] };
+    const names = [];
+    for (const l of head) for (const col of l.cols) for (let part of col.text.split(/\s*\|\s*|,\s*(?=[A-Z][a-z]+, *India\b)/)) {
+      const d = part.match(DATES);
+      if (d) { job.dates = d[0].replace(/[()]/g, ''); part = part.replace(d[0], '').trim(); }
+      if (!part) continue;
+      if (/^(full|part)[ -]?time$|^intern(ship)?$|^contract$/i.test(part)) job.type = part;
+      else if (/^[A-Z][A-Za-z .]+, *[A-Z][A-Za-z .]+$/.test(part) && /\b(india|usa|uk|remote|canada|germany|australia)\b/i.test(part)) job.location = part;
+      else if (names.length && /,.*\bindia$/i.test(part)) job.location = part;
+      else names.push(part);
+    }
+    const role = /\b(developer|engineer|manager|consultant|analyst|lead|intern|architect|designer|specialist|director|officer|associate|executive|administrator|scientist|head)\b/i;
+    if (names.length > 1 && role.test(names[0]) && !role.test(names[1])) names.splice(0, 2, names[1], names[0]);
+    job.company = names[0] || ''; job.title = names.slice(1).join(', ');
+    jobs.push(job); head = [];
   };
-  const icon = (id, label, href) => {
-    const a = el('a', { href, title: label, ariaLabel: label });
-    a.innerHTML = `<svg viewBox="0 0 24 24" aria-hidden="true"><path d="${icons[id]}"/></svg>`;
-    return a;
+  // Some PDFs draw bullets as shapes, so there is no character to find: fall back to indentation.
+  if (!lines.some(l => l.bullet)) {
+    let open = false;
+    lines = lines.map(l => {
+      if (!(l.x > margin + 8 && l.cols.length === 1 && !DATES.test(l.text))) { open = false; return l; }
+      const wrapped = open && /^[a-z0-9(]/.test(l.text); open = true;
+      return { ...l, bullet: !wrapped };
+    });
+  }
+  for (const l of lines) {
+    if (l.bullet) { flush(); if (!job) { job = { company: '', title: '', dates: '', location: '', type: '', bullets: [] }; jobs.push(job); } job.bullets.push(l.text); }
+    else if (job && !head.length && l.x > margin + 4 && job.bullets.length) job.bullets[job.bullets.length - 1] = joinWrap(job.bullets[job.bullets.length - 1], l.text);
+    else head.push(l);
+  }
+  flush();
+  return jobs;
+}
+
+function parseEducation(lines) {
+  const out = []; let e = null;
+  const fresh = () => (out.push(e = { degree: '', school: '', years: '', score: '', location: '' }), e);
+  for (const l of lines) for (const col of l.cols) for (let part of col.text.split(/\s*\|\s*|,\s*(?=[^,]*(?:university|institute|college|school))|,\s*(?=(?:19|20)\d\d\s*$)/i)) {
+    const got = {};
+    if (/^(19|20)\d\d$/.test(part.trim())) { got.years = part.trim(); part = ''; }
+    const s = part.match(/\b(CGPA|GPA|Percentage)\s*:?\s*[\d.]+\s*%?/i);
+    if (s) { got.score = s[0]; part = part.replace(s[0], ''); }
+    const d = part.match(DATES);
+    if (d) { got.years = d[0].replace(/[()]/g, ''); part = part.replace(d[0], ''); }
+    part = part.trim();
+    if (part) {
+      if (/\b(bachelor|master|diploma|b\.? ?tech|m\.? ?tech|mba|bca|mca|b\.?sc|degree)/i.test(part)) got.degree = part;
+      else if (/university|institute|college|school|academy/i.test(part)) got.school = part;
+      else if (/,/.test(part)) got.location = part;
+      else got[e && e.school ? 'degree' : 'school'] = part;
+    }
+    for (const k in got) { if (!e || e[k]) fresh(); e[k] = got[k]; }
+  }
+  return out;
+}
+
+function parseSkills(lines, margin) {
+  const starts = lines.flatMap(l => l.cols.filter(c => c.x > margin + 60).map(c => Math.round(c.x)));
+  if (!starts.length) {               // "Category: a, b, c" layout
+    const out = [];
+    for (const l of lines) {
+      const m = l.text.match(/^([^:]{2,40}):\s*(.*)$/);
+      if (m) out.push({ group: m[1], text: m[2] });
+      else if (out.length && out[out.length - 1].plain) out[out.length - 1].text += ', ' + l.text;
+      else if (out.length) out[out.length - 1].text = joinWrap(out[out.length - 1].text, l.text);
+      else out.push({ group: 'Skills', text: l.text, plain: true });
+    }
+    return out.map(g => ({ group: g.group, items: splitList(g.text) }));
+  }
+  const valueX = starts.sort((a, b) => starts.filter(v => v === b).length - starts.filter(v => v === a).length)[0];
+  // A long category name can touch its list; cut such text at the list column.
+  lines = lines.map(l => ({ ...l, cols: l.cols.flatMap(c => {
+    const i = c.parts.findIndex(p => Math.abs(p.x - valueX) < 3);
+    return i > 0 ? [[c.x, 0, i], [c.parts[i].x, i]].map(([x, a, b]) => ({ x, text: clean(c.parts.slice(a, b).map(p => p.str).join('')) })) : [c];
+  }) }));
+  const labels = [], values = [];
+  for (const l of lines) {
+    const left = l.cols.filter(c => c.x < valueX - 8).map(c => c.text).join(' ');
+    const right = l.cols.filter(c => c.x >= valueX - 8).map(c => c.text).join(' ');
+    const y = l.y - l.page * 2000;
+    if (left) {
+      const prev = labels[labels.length - 1];
+      // A label that wraps ("Business & Technical / Tools") is one category.
+      const wraps = prev && prev.bottom - y < l.size * 1.5 &&
+        (/(&|and|\/)$/i.test(prev.text) || (!/\s/.test(left) && /\s/.test(prev.last)));
+      if (wraps) { prev.text += ' ' + left; prev.bottom = y; prev.last = left; }
+      else labels.push({ text: left, top: y, bottom: y, last: left, values: '' });
+    }
+    if (right) values.push({ text: right, y });
+  }
+  for (const v of values) {          // each value line joins the label centred nearest to it
+    const near = labels.reduce((a, b) => Math.abs((b.top + b.bottom) / 2 - v.y) < Math.abs((a.top + a.bottom) / 2 - v.y) ? b : a);
+    near.values = joinWrap(near.values, v.text);
+  }
+  return labels.map(g => ({ group: g.text, items: splitList(g.values) }));
+}
+
+function parseProjects(lines, margin, links) {
+  const out = [];
+  for (const l of lines) {
+    const p = out[out.length - 1];
+    const body = p && (l.bullet || l.x > margin + 4 || /\.$/.test(l.text));
+    if (body) p.description = joinWrap(p.description, l.text);
+    else out.push({ name: clean(l.text.replace(/\((github|website|presentation|demo|link)\)/gi, '')), description: '',
+      links: links.filter(k => k.page === (l.pdfPage || l.page) && Math.abs(k.y - (l.y + 4)) < 8).map(k => k.url) });
+  }
+  return out;
+}
+
+async function parseResume(pdfjs, data) {
+  const read = await readLines(pdfjs, data), links = read.links, lines = uncolumn(read.lines);
+  if (!lines.length) throw new Error('no-text');
+  const margin = Math.min(...lines.map(l => l.x));
+  const sec = { header: [] }; let cur = 'header';
+  for (const l of lines) {
+    const h = headingOf(l);
+    if (h) { cur = h; sec[cur] = sec[cur] || []; } else sec[cur].push(l);
+  }
+  const head = sec.header.flatMap(l => l.cols.map(c => c.text)).join(' | ').replace(/[•·]/g, '|');
+  const url = re => (links.find(k => re.test(k.url)) || {}).url || '';
+  const email = (head.match(/[\w.+-]+@[\w-]+\.[\w.]+/) || [''])[0];
+  const get = k => sec[k] || [];
+  return {
+    name: sec.header.length ? sec.header.reduce((a, b) => b.size > a.size ? b : a).cols[0].text : '',
+    email,
+    location: (head.split(/\s*\|\s*/).find(s => /^[A-Za-z .]+, *[A-Za-z .]+$/.test(s)) || ''),
+    linkedin: url(/linkedin\.com/i), github: url(/github\.com\/[^/]+\/?$/i),
+    summary: get('summary').reduce((a, l) => joinWrap(a, l.text), ''),
+    experience: parseExperience(get('experience'), margin),
+    education: parseEducation(get('education')),
+    skills: parseSkills(get('skills'), margin),
+    projects: parseProjects(get('projects'), margin, links),
+    certifications: parseBullets(get('certifications').map(l => ({ ...l, bullet: l.bullet || l.x <= margin + 4 })), margin),
+    achievements: parseBullets(get('achievements'), margin),
+    other: get('other').map(l => l.text)
   };
-  nav.append(icon('home', 'Home', '/'), ...sections.filter(x => icons[x.id]).map(x => icon(x.id, x.querySelector('h2').textContent, '#' + x.id)), document.querySelector('.toggle'));
-  app.append(
-    el('header', { className: 'in' }, photo(d, 104), el('div', {}, el('h1', { textContent: 'Hi, I\u2019m ' + d.name.split(' ')[0] }),
-      el('p', { className: 'mut', textContent: [d.headline, d.location].filter(Boolean).join(' · ') }))),
-    el('p', { className: 'in', textContent: d.summary }),
-    el('div', { className: 'row in' }, d.email && link('Get in touch', 'mailto:' + d.email, 'btn primary'), d.resume && link('Download resume', d.resume, 'btn')),
-    ...sections, el('p', { className: 'mut', style: 'margin-top:56px;font-size:13px' }, link('Update site', '/portfolio/update/')));
-  const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); e.target.style.opacity = 1; io.unobserve(e.target); } }));
-  sections.forEach(s => { s.style.opacity = 0; io.observe(s); });
-  if (location.hash) document.querySelector(location.hash)?.scrollIntoView();
-}).catch(e => app.textContent = e.message);
+}
+if (typeof module !== 'undefined') module.exports = { parseResume };
 </script>
-</body></html>
+<script>
+const $=id=>document.getElementById(id);
+const el=(tag,props={},...kids)=>{const n=Object.assign(document.createElement(tag),props);n.append(...kids.filter(Boolean));return n};
+const safe=u=>/^https?:\/\//i.test(u)?u:'';
+let P=DEFAULT_PROFILE;
+const FILTERS={All:/./,Incidents:/incident|outage|root.cause|P0/i,Performance:/perform|compute|runtime|faster|optimi/i,Delivery:/deliver|workstream|cutover|release|manag|upgrade/i};
+
+function render(){
+ $('photo').alt='Photo of '+P.name;$('brand').textContent=$('name').textContent=P.name;
+ $('headline').textContent=P.headline;$('summary').textContent=P.summary;
+ $('mail').href=$('mail2').href='mailto:'+P.email;$('mail2').textContent=P.email;
+ $('where').textContent=P.location?'Based in '+P.location+'.':'';
+ for(const [id,u] of [['li',P.linkedin],['gh',P.github]]){$(id).hidden=!safe(u);$(id).href=safe(u)}
+ $('jobs').replaceChildren(...P.experience.map(j=>{
+  const list=el('ul',{className:'plain work'}),bar=el('div',{className:'filters'});
+  const show=k=>{[...bar.children].forEach(b=>b.setAttribute('aria-pressed',b.textContent===k));
+   list.replaceChildren(...j.bullets.filter(t=>FILTERS[k].test(t)).map(t=>el('li',{textContent:t})))};
+  bar.append(...Object.keys(FILTERS).filter(k=>j.bullets.some(t=>FILTERS[k].test(t))).map(k=>el('button',{type:'button',textContent:k,onclick:()=>show(k)})));
+  show('All');
+  return el('div',{className:'split',style:'margin-top:1.5rem'},
+   el('div',{},el('h3',{textContent:j.company}),el('p',{textContent:j.title}),el('p',{className:'muted',textContent:j.dates}),el('p',{className:'muted',textContent:j.location})),
+   el('div',{},bar,list));
+ }));
+ $('skilllist').replaceChildren(...P.skills.map(g=>el('div',{className:'row'},el('h3',{textContent:g.group}),el('div',{className:'chips'},...g.items.map(t=>el('span',{textContent:t}))))));
+ $('projlist').replaceChildren(...P.projects.map(p=>el('div',{className:'row'},el('h3',{textContent:p.name}),el('div',{},el('p',{textContent:p.description}),
+  el('p',{className:'links'},...(p.links||[]).filter(safe).map(u=>el('a',{href:u,target:'_blank',rel:'noopener',textContent:/github\.com/.test(u)?'View code':/drive\.google|docs\.google/.test(u)?'View presentation':'Visit website'})))))));
+ $('edu').replaceChildren(...P.education.map(e=>el('p',{},el('strong',{textContent:e.degree}),el('br'),[e.school,e.location].filter(Boolean).join(', '),el('br'),el('span',{className:'muted',textContent:[e.years,e.score].filter(Boolean).join(', ')}))));
+ for(const [id,k] of [['certs','certifications'],['awards','achievements']])$(id).replaceChildren(...P[k].map(t=>el('li',{textContent:t})));
+}
+
+$('skillq').oninput=e=>{const q=e.target.value.trim().toLowerCase();let any=false;
+ document.querySelectorAll('.chips span').forEach(s=>{const hit=q&&s.textContent.toLowerCase().includes(q);any=any||hit;s.className=q?(hit?'hit':'dim'):''});
+ $('nohit').hidden=!q||any};
+const theme=d=>{document.documentElement.dataset.theme=d?'dark':'light';$('theme').textContent=d?'Light mode':'Dark mode'};
+let saved;try{saved=localStorage.getItem('theme')}catch{}
+theme(saved?saved==='dark':matchMedia('(prefers-color-scheme:dark)').matches);
+$('theme').onclick=()=>{const d=document.documentElement.dataset.theme!=='dark';theme(d);try{localStorage.setItem('theme',d?'dark':'light')}catch{}};
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(P.email);$('copy').textContent='Email copied'}catch{$('copy').textContent=P.email}};
+
+/* Owner tools: open the page with #edit at the end of the address. */
+const owner=()=>{$('edit').hidden=location.hash!=='#edit';if(location.hash==='#edit'&&!$('dlg').open)$('dlg').showModal()};
+addEventListener('hashchange',owner);
+$('edit').onclick=()=>$('dlg').showModal();$('close').onclick=()=>$('dlg').close();
+
+const SECTIONS={name:'Name',headline:'Headline',summary:'Summary',email:'Email',location:'Location',linkedin:'LinkedIn link',github:'GitHub link',experience:'Experience',skills:'Skills',projects:'Projects',education:'Education',certifications:'Certifications',achievements:'Achievements'};
+let draft;
+function field(label,obj,key){
+ const v=obj[key],list=Array.isArray(v),long=list||String(v).length>70;
+ const i=el(long?'textarea':'input',{value:list?v.join('\n'):v});
+ if(long)i.rows=list?Math.min(v.length+1,10):3;
+ i.oninput=()=>obj[key]=list?i.value.split('\n').map(s=>s.trim()).filter(Boolean):i.value;
+ return el('label',{className:'f'},label+(list?' (one per line)':''),i);
+}
+function review(){
+ $('form').replaceChildren(...Object.entries(SECTIONS).map(([k,title])=>{
+  const v=draft[k],box=el('fieldset',{},el('legend',{textContent:title}));
+  if(Array.isArray(v)&&typeof v[0]==='object')v.forEach((item,n)=>{
+   const entry=el('div',{className:'entry'},...Object.keys(item).map(f=>field(f[0].toUpperCase()+f.slice(1),item,f)));
+   entry.append(el('button',{type:'button',textContent:'Remove entry',onclick:()=>{v.splice(v.indexOf(item),1);entry.remove()}}));box.append(entry)});
+  else box.append(field(title,draft,k));
+  return box}));
+ if(draft.other&&draft.other.length)$('form').append(el('fieldset',{},el('legend',{textContent:'Not placed on the page'}),el('p',{textContent:draft.other.join('\n'),style:'white-space:pre-line'})));
+ $('apply').hidden=false;
+}
+const key=s=>s.toLowerCase().split(/[\s-]+/)[0];
+async function load(file){
+ if(!file)return;$('status').className='';$('status').textContent='Reading '+file.name+'…';
+ try{
+  const lib=await import('https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.min.mjs');
+  lib.GlobalWorkerOptions.workerSrc='https://cdn.jsdelivr.net/npm/pdfjs-dist@4.10.38/build/pdf.worker.min.mjs';
+  const got=await parseResume(lib,new Uint8Array(await file.arrayBuffer()));
+  draft=structuredClone(P);const kept=[];
+  for(const k of Object.keys(SECTIONS)){if(k==='headline')continue;if(got[k]&&got[k].length)draft[k]=got[k];else{kept.push(SECTIONS[k]);}}
+  for(const p of draft.projects)if(!p.links.length){const old=P.projects.find(o=>key(o.name)===key(p.name));if(old)p.links=[...old.links]}
+  draft.other=got.other;
+  review();
+  $('status').className=kept.length?'warn':'';
+  $('status').textContent=kept.length?'Not found in this PDF, so the current text is kept: '+kept.join(', ')+'. Check the rest below.':'All sections found. Check them below. Your photo and headline stay as they are.';
+ }catch(err){
+  $('status').className='warn';
+  $('status').textContent=err.message==='no-text'?'This PDF has no selectable text, probably a scan. Export it again from Word or your editor.':'The PDF could not be read. Check your connection and that the file opens, then try again.';
+ }
+}
+$('file').onchange=e=>load(e.target.files[0]);
+const drop=$('drop');
+drop.ondragover=e=>{e.preventDefault();drop.classList.add('over')};drop.ondragleave=()=>drop.classList.remove('over');
+drop.ondrop=e=>{e.preventDefault();drop.classList.remove('over');load(e.dataTransfer.files[0])};
+$('preview').onclick=()=>{P=structuredClone(draft);render();$('dlg').close()};
+$('save').onclick=()=>{const a=el('a',{href:URL.createObjectURL(new Blob([JSON.stringify(draft,null,2)],{type:'application/json'})),download:'profile.json'});a.click()};
+
+render();owner();
+/* A profile.json next to this page replaces the built-in content. */
+if(location.protocol.startsWith('http'))fetch('profile.json',{cache:'no-cache'}).then(r=>r.ok?r.json():null).then(d=>{if(d){P={...DEFAULT_PROFILE,...d};render()}}).catch(()=>{});
+</script>
+</body>
+</html>
